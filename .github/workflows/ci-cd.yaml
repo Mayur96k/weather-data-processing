@@ -37,9 +37,5 @@ jobs:
         run: |
           gcloud composer environments storage dags import \
             --environment airflow-dev \
-<<<<<<< HEAD
             --location us-east4 \
-=======
-            --location us-central1 \
->>>>>>> 490105f4afa2a878a178be68584067bdebbc3c70
             --source weather_airflow_dags
