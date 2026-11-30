@@ -6,11 +6,11 @@ from pyspark.sql.functions import col, from_unixtime, to_timestamp
 
 def main():
     # —────────────── CONFIG ─────────────────────────────────────────
-    project      = "mythic-aloe-457912-d5"
+    project      = "attune-data-platform"
     dataset      = "forecast"
     table        = "weather_data"
     temp_bucket  = "mj-bq-temp-gds"
-    bucket       = "weather-data-gds"
+    bucket       = "mj-weather-data-gds"
     today        = datetime.date.today().strftime("%Y-%m-%d")
     input_path   = f"gs://{bucket}/weather/{today}/forecast.csv"
 
