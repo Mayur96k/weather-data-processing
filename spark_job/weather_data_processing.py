@@ -9,7 +9,7 @@ def main():
     project      = "mythic-aloe-457912-d5"
     dataset      = "forecast"
     table        = "weather_data"
-    temp_bucket  = "bq-temp-gds"
+    temp_bucket  = "mj-bq-temp-gds"
     bucket       = "weather-data-gds"
     today        = datetime.date.today().strftime("%Y-%m-%d")
     input_path   = f"gs://{bucket}/weather/{today}/forecast.csv"
