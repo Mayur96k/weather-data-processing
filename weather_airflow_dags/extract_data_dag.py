@@ -46,15 +46,15 @@ with DAG(
         python_callable=_extract_openweather,
         # install pandas & requests, but reuse system numpy
         requirements=[
-            "pandas==1.5.3",
-            "requests==2.31.0",
+            "pandas==2.1.2",
+            "requests==2.32.4",
         ],
         system_site_packages=True,   # <-- avoids the numpy ABI mismatch
         op_kwargs={"api_key": Variable.get("openweather_api_key")},
     )
 
     # -------------------------------------------------------------------
-    # Task 2: Upload CSV string from XCom into GCS
+    # Task 2: Upload CSV string from XCom into GCS Hello test
     # -------------------------------------------------------------------
     def _upload_to_gcs(ds:None, ti=None):
         
