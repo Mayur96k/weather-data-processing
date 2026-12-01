@@ -1,11 +1,12 @@
 from airflow import DAG
-from airflow.utils.dates import days_ago
+#from airflow.utils.dates import days_ago
 from airflow.operators.trigger_dagrun import TriggerDagRunOperator
 from airflow.operators.python import PythonVirtualenvOperator
 from airflow.operators.python import PythonOperator
 from airflow.providers.google.cloud.hooks.gcs import GCSHook
 from airflow.models import Variable
-from datetime import timedelta
+#from datetime import timedelta
+from datetime import datetime, timedelta
 #Test
 default_args = {
     "owner": "airflow",
@@ -16,9 +17,10 @@ default_args = {
 
 with DAG(
     dag_id="openweather_api_to_gcs",
+    start_date=datetime(2026, 1, 1),
     default_args=default_args,
     description="Fetch OpenWeather with Pandas+Requests in a venv, upload to GCS, trigger downstream DAG",
-    schedule_interval=None,
+    schedule=None,
     catchup=False,
     tags=["weather", "gcs"],
 ) as dag:
@@ -54,12 +56,12 @@ with DAG(
     # -------------------------------------------------------------------
     # Task 2: Upload CSV string from XCom into GCS
     # -------------------------------------------------------------------
-    def _upload_to_gcs(ds: str, **kwargs):
-        ti = kwargs["ti"]
+    def _upload_to_gcs(ds:None, ti=None):
+        
         csv_data = ti.xcom_pull(task_ids="extract_weather_data")
         hook = GCSHook()
         hook.upload(
-            bucket_name="weather-data-gds",
+            bucket_name="mj-weather-data-gds",
             object_name=f"weather/{ds}/forecast.csv",
             data=csv_data,
             mime_type="text/csv",
